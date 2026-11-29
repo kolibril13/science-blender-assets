@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p "$SITE_DIR"
           cp -R "$LIBRARY_DIR"/. "$SITE_DIR"/
-          cp tools/gallery/gallery.js "$SITE_DIR/"
+          cp tools/gallery/gallery.js tools/gallery/favicon.svg tools/gallery/apple-touch-icon.png "$SITE_DIR/"
           cat > "$SITE_DIR/index.html" <<'HTML'
           <!doctype html>
           <html lang="en">
@@ -75,6 +75,8 @@ jobs:
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <title>__SITE_TITLE__</title>
+          <link rel="icon" href="favicon.svg" type="image/svg+xml">
+          <link rel="apple-touch-icon" href="apple-touch-icon.png">
           <meta name="description" content="A remote asset library for Blender __BLENDER_VERSION__+.">
           <style>
             :root {
