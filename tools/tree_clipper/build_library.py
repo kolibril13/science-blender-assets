@@ -22,6 +22,8 @@ REPO = Path(__file__).resolve().parents[2]
 CATS_FILE = REPO / "assets" / "blender_assets.cats.txt"
 LIBRARY = REPO / "assets" / "tree_clipper"
 PREVIEW = 256
+# Tree Clipper entries left out of the library ("author/slug").
+EXCLUDE = {"jan-hendrik/index-menu"}
 
 CATALOGS = {
     "geonodes": "Tree Clipper/Geometry Nodes",
@@ -105,7 +107,8 @@ LIBRARY.mkdir(parents=True, exist_ok=True)
 for stale in LIBRARY.glob("*.blend"):
     stale.unlink()
 write_catalogs()
-assets = json.loads((SOURCE / "assets.json").read_text())
+assets = [a for a in json.loads((SOURCE / "assets.json").read_text())
+          if f"{a['author']}/{a['slug']}" not in EXCLUDE]
 failed = []
 for a in assets:
     key = f"{a['author']}/{a['slug']}"
