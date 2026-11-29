@@ -8,6 +8,39 @@ async function loadSources() {
   }
 }
 
+// Type icons (Blender icons by @jenzdrich, CC-BY-SA 4.0, via blender-doc-icons).
+const KINDS = {
+  GeometryNodeTree: ["geometry_nodes", "Geometry Nodes"],
+  ShaderNodeTree: ["node_material", "Shader Nodes"],
+  CompositorNodeTree: ["node_compositing", "Compositor Nodes"],
+  NODETREE: ["nodetree", "Node Group"],
+  MATERIAL: ["material", "Material"],
+  OBJECT: ["object_data", "Object"],
+  COLLECTION: ["outliner_collection", "Collection"],
+};
+
+async function loadKinds() {
+  try {
+    const response = await fetch("nodebpy/kinds.json", {cache: "no-cache"});
+    const rows = await response.json();
+    return new Map(rows.map(([file, type, name, kind]) => [JSON.stringify([file, type, name]), kind]));
+  } catch {
+    return new Map();
+  }
+}
+
+function addKindIcon(label, kind) {
+  const entry = KINDS[kind];
+  if (!entry) return;
+  const icon = document.createElement("span");
+  icon.className = "kind";
+  icon.style.setProperty("--icon", `url("icons/${entry[0]}.svg")`);
+  icon.title = entry[1];
+  icon.setAttribute("role", "img");
+  icon.setAttribute("aria-label", entry[1]);
+  label.prepend(icon);
+}
+
 function addSourceControls(card, name, hash) {
   const base = "nodebpy/" + hash;
   const dialog = document.querySelector("#source-dialog");

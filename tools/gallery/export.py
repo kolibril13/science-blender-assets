@@ -35,12 +35,17 @@ def trees(asset):
 
 
 entries = []
+# Which kind of node tree each node-group asset is, so the gallery can show a type icon;
+# the asset listing itself only says NODETREE.
+kinds = []
 for path in sorted(root.rglob("*.blend")):
     bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
     for collection in (bpy.data.node_groups, bpy.data.materials, bpy.data.objects):
         for asset in collection:
             if not asset.asset_data or asset.library:
                 continue
+            if isinstance(asset, bpy.types.NodeTree):
+                kinds.append([path.relative_to(root).as_posix(), asset.id_type, asset.name, asset.bl_idname])
             sources = []
             for tree in dict.fromkeys(trees(asset)):
                 if tree and tree.bl_idname in supported:
@@ -63,4 +68,5 @@ for path in sorted(root.rglob("*.blend")):
                     entries.append([path.relative_to(root).as_posix(), asset.id_type, asset.name, digest])
 
 (output / "index.json").write_text(json.dumps(entries), encoding="utf-8")
+(output / "kinds.json").write_text(json.dumps(kinds), encoding="utf-8")
 print(f"Exported nodebpy source for {len(entries)} assets")

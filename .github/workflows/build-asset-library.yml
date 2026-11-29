@@ -68,6 +68,7 @@ jobs:
           mkdir -p "$SITE_DIR"
           cp -R "$LIBRARY_DIR"/. "$SITE_DIR"/
           cp tools/gallery/gallery.js tools/gallery/favicon.svg tools/gallery/apple-touch-icon.png "$SITE_DIR/"
+          cp -R tools/gallery/icons "$SITE_DIR/"
           cat > "$SITE_DIR/index.html" <<'HTML'
           <!doctype html>
           <html lang="en">
@@ -159,6 +160,11 @@ jobs:
             }
             .card .nm { font-size: .82rem; margin-top: .5rem; word-break: break-word; }
             .card .ct { font-size: .72rem; color: var(--muted); }
+            .card .kind {
+              display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.15em;
+              background: var(--muted);
+              -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+            }
 
             #source-dialog { width: min(65rem, 92vw); background: var(--panel); color: var(--text);
               border: 1px solid var(--border); border-radius: 10px; }
@@ -218,6 +224,10 @@ jobs:
             <footer>
               Built with Blender __BLENDER_VERSION__ from
               <a href="__REPO_URL__">__REPO_SLUG__</a>.
+              Blender icons by
+              <a href="https://blenderartists.org/t/new-icons-for-blender-2-8/1112701">@jenzdrich</a>,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a>, via
+              <a href="https://github.com/aafkegros/blender-doc-icons">blender-doc-icons</a>.
             </footer>
           </main>
 
@@ -262,8 +272,9 @@ jobs:
                 if (!assets.length) return;
 
                 const grid = document.getElementById("assets");
-                const sources = await loadSources();
+                const [sources, kinds] = await Promise.all([loadSources(), loadKinds()]);
                 for (const asset of assets) {
+                  const key = JSON.stringify([asset.files[0], asset.id_type, asset.name]);
                   const card = document.createElement("div");
                   card.className = "card";
                   if (asset.thumbnail) {
@@ -276,6 +287,7 @@ jobs:
                   const nm = document.createElement("div");
                   nm.className = "nm";
                   nm.textContent = asset.name;
+                  addKindIcon(nm, kinds.get(key) || asset.id_type);
                   card.append(nm);
                   const catalog = catalogs.get(asset.meta && asset.meta.catalog_id);
                   if (catalog) {
@@ -284,7 +296,6 @@ jobs:
                     ct.textContent = catalog;
                     card.append(ct);
                   }
-                  const key = JSON.stringify([asset.files[0], asset.id_type, asset.name]);
                   if (sources.has(key)) addSourceControls(card, asset.name, sources.get(key));
                   grid.append(card);
                 }
