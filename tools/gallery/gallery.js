@@ -31,8 +31,14 @@ async function loadKinds() {
   }
 }
 
+// The VSE kinds share one catalog, so they also get spelled out under the name.
+function kindNote(kind) {
+  return {CompositorStrip: "Compositor Strip", StripModifier: "Strip Modifier"}[kind] || "";
+}
+
 function addKindIcon(label, kind) {
-  const entry = KINDS[kind];
+  // An unknown kind (e.g. a newer kinds.json than this script) still gets a generic icon.
+  const entry = KINDS[kind] || (kind && kind.endsWith("NodeTree") ? KINDS.NODETREE : null);
   if (!entry) return;
   const icon = document.createElement("span");
   icon.className = "kind";

@@ -237,7 +237,9 @@ jobs:
             <iframe title="Highlighted Python source" sandbox></iframe>
           </dialog>
           <button id="source-menu" popover type="button">View nodebpy code</button>
-          <script src="gallery.js"></script>
+          <!-- versioned per build: Pages caches for 10 min, and a stale gallery.js
+               would not know types that a fresh kinds.json already uses -->
+          <script src="gallery.js?v=__BUILD_ID__"></script>
           <script>
             const btn = document.getElementById("copy");
             btn.addEventListener("click", async () => {
@@ -287,13 +289,14 @@ jobs:
                   const nm = document.createElement("div");
                   nm.className = "nm";
                   nm.textContent = asset.name;
-                  addKindIcon(nm, kinds.get(key) || asset.id_type);
+                  const kind = kinds.get(key) || asset.id_type;
+                  addKindIcon(nm, kind);
                   card.append(nm);
                   const catalog = catalogs.get(asset.meta && asset.meta.catalog_id);
                   if (catalog) {
                     const ct = document.createElement("div");
                     ct.className = "ct";
-                    ct.textContent = catalog;
+                    ct.textContent = [catalog, kindNote(kind)].filter(Boolean).join(" · ");
                     card.append(ct);
                   }
                   if (sources.has(key)) addSourceControls(card, asset.name, sources.get(key));
@@ -316,6 +319,7 @@ jobs:
           text = path.read_text()
           for token in ("SITE_TITLE", "BLENDER_VERSION", "PAGES_URL", "REPO_URL", "REPO_SLUG"):
               text = text.replace(f"__{token}__", os.environ[token])
+          text = text.replace("__BUILD_ID__", os.environ.get("GITHUB_SHA", "dev")[:12])
           path.write_text(text)
           PY
 
