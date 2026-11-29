@@ -9,6 +9,7 @@ VERSION 1
 de68bbb4-1723-431d-92e8-8569fb89f267:GridAsset:GridAsset
 8a59070f-2296-47b8-87b8-804be3964cce:Testing:Testing
 c0db4708-af9b-4d4b-8729-455ebbec950a:Rigs:Rigs
+7ce73715-c1d7-4ac2-9fdc-83bc6ced4536:VSE:VSE
 5c72c30f-81de-5915-ae1c-e28ddc44e227:Tree Clipper:Tree Clipper
 167ba458-20e0-532f-8d83-3920de3812c5:Tree Clipper/Compositor:Tree Clipper-Compositor
 0162696c-a070-52c8-b62b-6975789ef54f:Tree Clipper/Geometry Nodes:Tree Clipper-Geometry Nodes
