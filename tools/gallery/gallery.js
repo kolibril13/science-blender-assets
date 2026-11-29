@@ -13,6 +13,8 @@ const KINDS = {
   GeometryNodeTree: ["geometry_nodes", "Geometry Nodes"],
   ShaderNodeTree: ["node_material", "Shader Nodes"],
   CompositorNodeTree: ["node_compositing", "Compositor Nodes"],
+  CompositorStrip: ["seq_sequencer", "VSE Compositor Strip"],
+  StripModifier: ["seq_strip_modifier", "VSE Strip Modifier"],
   NODETREE: ["nodetree", "Node Group"],
   MATERIAL: ["material", "Material"],
   OBJECT: ["object_data", "Object"],

@@ -34,6 +34,19 @@ def trees(asset):
                 yield slot.material.node_tree
 
 
+def node_tree_kind(tree):
+    """Node tree type, with compositor groups split by where the VSE uses them."""
+    if tree.bl_idname == "CompositorNodeTree":
+        if tree.is_strip_modifier:
+            return "StripModifier"
+        inputs = [i for i in tree.interface.items_tree if i.item_type == "SOCKET" and i.in_out == "INPUT"]
+        # Compositor strips feed their Effect Fader into the first float input,
+        # and groups made for them name it accordingly.
+        if inputs and inputs[0].name == "Effect Fader":
+            return "CompositorStrip"
+    return tree.bl_idname
+
+
 entries = []
 # Which kind of node tree each node-group asset is, so the gallery can show a type icon;
 # the asset listing itself only says NODETREE.
@@ -45,7 +58,7 @@ for path in sorted(root.rglob("*.blend")):
             if not asset.asset_data or asset.library:
                 continue
             if isinstance(asset, bpy.types.NodeTree):
-                kinds.append([path.relative_to(root).as_posix(), asset.id_type, asset.name, asset.bl_idname])
+                kinds.append([path.relative_to(root).as_posix(), asset.id_type, asset.name, node_tree_kind(asset)])
             sources = []
             for tree in dict.fromkeys(trees(asset)):
                 if tree and tree.bl_idname in supported:
