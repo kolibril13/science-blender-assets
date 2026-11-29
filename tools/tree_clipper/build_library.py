@@ -23,7 +23,7 @@ CATS_FILE = REPO / "assets" / "blender_assets.cats.txt"
 LIBRARY = REPO / "assets" / "tree_clipper"
 PREVIEW = 256
 # Tree Clipper entries left out of the library ("author/slug").
-EXCLUDE = {"jan-hendrik/index-menu"}
+EXCLUDE = {"jan-hendrik/index-menu", "jan-hendrik/index-switch-menu-switch"}
 
 CATALOGS = {
     "geonodes": "Tree Clipper/Geometry Nodes",
