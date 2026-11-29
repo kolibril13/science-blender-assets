@@ -19,6 +19,7 @@ const KINDS = {
   MATERIAL: ["material", "Material"],
   OBJECT: ["object_data", "Object"],
   COLLECTION: ["outliner_collection", "Collection"],
+  SCENE: ["scene_data", "Scene (drop into the VSE as a Scene strip)"],
 };
 
 async function loadKinds() {
@@ -33,7 +34,7 @@ async function loadKinds() {
 
 // The VSE kinds share one catalog, so they also get spelled out under the name.
 function kindNote(kind) {
-  return {CompositorStrip: "Compositor Strip", StripModifier: "Strip Modifier"}[kind] || "";
+  return {CompositorStrip: "Compositor Strip", StripModifier: "Strip Modifier", SCENE: "Scene Strip"}[kind] || "";
 }
 
 function addKindIcon(label, kind) {
